@@ -1,0 +1,2878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EcoSphere makes sustainability learning fun, interactive and open to everyone.">
+<title>EcoSphere | Think. Learn. Journey.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=DM+Sans:wght@400;500;600;700;800;900&family=Patrick+Hand&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   ECOSPHERE REWARDS
+========================= */
+
+
+.rewards-section {
+  width: 60%;
+  box-sizing: border-box;
+  padding: 100px 2%;
+  background: #fffdf5;
+  color: #214d3d;
+  text-align: center;
+}
+.rewards-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.rewards-tag {
+  display: inline-block;
+  padding: 10px 18px;
+  border: radius 10px;
+  background: #e5f6d7;
+  color: #174f3c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.rewards-heading h2 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.rewards-heading h2 span {
+  color: #00bd70;
+}
+
+.rewards-heading p {
+  line-height: 1.8;
+  color: #587064;
+}
+
+/* Unlock banner */
+
+.rewards-unlock {
+  max-width: 950px;
+  margin: 0 auto 35px;
+  padding: 22px 28px;
+  background: #174f3c;
+  color: white;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+}
+
+.rewards-unlock > span {
+  font-size: 38px;
+}
+
+.rewards-unlock h3 {
+  margin: 0 0 6px;
+}
+
+.rewards-unlock p {
+  margin: 0;
+  font-size: 13px;
+  color: #d5eadc;
+}
+
+.rewards-unlock strong {
+  margin-left: auto;
+  color: #ffe477;
+  white-space: nowrap;
+}
+
+/* Reward cards */
+
+.rewards-grid {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.reward-card {
+  border: 3px solid transparent;
+  border-radius: 28px;
+  padding: 30px;
+  text-align: left;
+  color: #214d3d;
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+  transition: 0.35s ease;
+}
+
+.reward-card:hover {
+  transform: translateY(-12px) rotate(-1deg);
+  box-shadow: 0 15px 35px rgba(33,77,61,0.15);
+  border-color: white;
+}
+
+.reward-card:focus-visible {
+  outline: 3px solid #174f3c;
+  outline-offset: 4px;
+}
+
+.towel-card {
+  background: linear-gradient(145deg, #ffe477, #ffb7d9);
+}
+
+.cup-card {
+  background: linear-gradient(145deg, #c9eaff, #d9c4ff);
+}
+
+.green-card {
+  background: linear-gradient(145deg, #c6f23e, #8ce8b0);
+}
+
+.reward-number {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  font-size: 13px;
+  font-weight: 900;
+  opacity: 0.5;
+}
+
+.reward-icon {
+  font-size: 55px;
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.reward-card:hover .reward-icon {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.reward-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.reward-card h3 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.reward-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 100px;
+}
+
+.reward-click {
+  display: inline-block;
+  margin-top: 15px;
+  background: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  transition: 0.3s ease;
+}
+
+.reward-card:hover .reward-click {
+  background: #174f3c;
+  color: white;
+}
+
+/* Popup */
+
+.reward-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(23,79,60,0.75);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.reward-modal.show {
+  display: flex;
+  animation: rewardFade 0.3s ease;
+}
+
+.reward-modal-content {
+  background: linear-gradient(135deg, #fffdf5, #fce4f2, #e2f8d8);
+  max-width: 430px;
+  width: 100%;
+  padding: 38px;
+  border-radius: 30px;
+  text-align: center;
+  position: relative;
+  animation: rewardPop 0.35s ease;
+}
+
+.reward-close {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  cursor: pointer;
+  color: #174f3c;
+}
+
+.modal-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.modal-tag {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #00bd70;
+}
+
+.reward-modal-content h2 {
+  color: #174f3c;
+  font-size: 28px;
+}
+
+.reward-modal-content p {
+  line-height: 1.8;
+  color: #587064;
+}
+
+.reward-confirm {
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00bd70, #783be0, #f83e9d);
+  background-size: 200% auto;
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reward-confirm:hover {
+  background-position: right center;
+  transform: scale(1.05);
+}
+
+.modal-note {
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+.reward-message {
+  text-align: center;
+  color: #174f3c;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.rewards-note {
+  max-width: 750px;
+  margin: 30px auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #718579;
+}
+
+.rewards-footer {
+  margin-top: 65px;
+}
+
+.rewards-footer h3 {
+  color: #00bd70;
+  font-size: 25px;
+}
+
+/* Animations */
+
+@keyframes rewardFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rewardPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive design */
+
+@media(max-width: 900px) {
+  .rewards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewards-unlock {
+    flex-wrap: wrap;
+  }
+
+  .rewards-unlock strong {
+    margin-left: 55px;
+  }
+}
+
+:root {
+    --pink: #f83e9d;
+    --yellow: #ffe477;
+    --green: #00bd70;
+    --purple: #783be0;
+    --lime: #c6f23e;
+    --dark: #174f3c;
+    --ink: #214d3d;
+    --cream: #fffdf5;
+    --white: #fff;
+    --shadow: 0 14px 35px #173d2b18;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 4px;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    min-height: 610px;
+    background: var(--pink);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 28px 6% 65px;
+}
+
+.navbar,
+.footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    color: var(--dark);
+    font-family: 'Coiny', cursive;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.more-link {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.small-button {
+    background: #fff;
+    color: var(--purple);
+    padding: 12px 27px;
+    border-radius: 30px;
+    font-weight: 900;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin-top: 80px;
+}
+
+h1, h2, h3 {
+    font-family: 'Coiny', cursive;
+}
+
+h1 {
+    color: #fff;
+    font-size: clamp(60px, 8vw, 104px);
+    line-height: .83;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.hero-copy {
+    color: #3d3540;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 21px;
+    line-height: 1.25;
+    margin-top: 27px;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 40px;
+    padding: 13px 28px;
+    min-height: 49px;
+    font-weight: 900;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover,
+.small-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #45214b22;
+}
+
+.button-yellow {
+    background: var(--yellow);
+    color: var(--dark);
+    min-width: 170px;
+}
+
+.button-white {
+    background: #fff9ec;
+    color: var(--purple);
+    min-width: 160px;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bubble-purple {
+    width: 42px;
+    height: 42px;
+    background: var(--purple);
+    top: 90px;
+    left: 7%;
+}
+
+.bubble-pink {
+    width: 280px;
+    height: 280px;
+    background: #fa72b7;
+    opacity: .65;
+    right: -18px;
+    top: 190px;
+}
+
+.bubble-pink i {
+    display: block;
+    width: 108px;
+    height: 108px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: absolute;
+    top: 78px;
+    left: 68px;
+}
+
+.bubble-lime {
+    width: 62px;
+    height: 62px;
+    background: var(--lime);
+    top: 58px;
+    right: 7%;
+}
+
+/* ==============================
+   FEATURES SECTION
+============================== */
+
+.section {
+    padding: 55px 6%;
+}
+
+.features {
+    background: var(--yellow);
+}
+
+.features h2 {
+    color: var(--dark);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: .98;
+    margin-bottom: 28px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 25px;
+    min-height: 220px;
+    box-shadow: 0 8px 20px #624d1010;
+}
+
+.dot {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+.dot-pink {
+    background: var(--pink);
+}
+
+.dot-yellow {
+    background: var(--yellow);
+}
+
+.dot-lime {
+    background: var(--lime);
+}
+
+.feature-card h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.feature-card p {
+    color: #4d6258;
+    line-height: 1.5;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--purple);
+    font-weight: 900;
+    font-size: 14px;
+}
+
+/* ==============================
+   GREEN CTA SECTION
+============================== */
+
+.join-section {
+    min-height: 300px;
+    padding: 52px 6%;
+    background: var(--green);
+    position: relative;
+    overflow: hidden;
+}
+
+.join-content {
+    position: relative;
+    z-index: 1;
+}
+
+.join-section h2 {
+    font-size: clamp(38px, 5vw, 55px);
+    line-height: .95;
+    margin-bottom: 20px;
+    color: #174f3c;
+}
+
+.join-section p {
+    line-height: 1.55;
+    margin-bottom: 17px;
+    color: #103f30;
+}
+
+.button-purple {
+    background: var(--purple);
+    color: #fff;
+    min-width: 190px;
+}
+
+.join-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--yellow);
+}
+
+.join-shape-one {
+    width: 230px;
+    height: 230px;
+    right: -70px;
+    top: -65px;
+}
+
+.join-shape-two {
+    width: 115px;
+    height: 115px;
+    left: -55px;
+    bottom: -30px;
+}
+
+/* ==============================
+   QUIZ SECTION
+============================== */
+
+.quiz-section {
+    padding: 70px 6%;
+    background: #fffdf5;
+}
+
+.quiz-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 35px;
+}
+
+.quiz-kicker {
+    display: inline-block;
+    background: #fce0f0;
+    color: #a51d65;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.quiz-heading h2 {
+    font-size: clamp(40px, 6vw, 66px);
+    line-height: .95;
+    color: var(--purple);
+    margin: 14px 0 10px;
+}
+
+.quiz-heading p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #52665b;
+}
+
+.quiz-shell {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    border: 2px solid #f1e9d2;
+    border-radius: 30px;
+    padding: clamp(20px, 4vw, 38px);
+    box-shadow: var(--shadow);
+}
+
+.quiz-intro {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.big-emoji {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.quiz-intro h3 {
+    font-size: 30px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.quiz-intro p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #627168;
+    line-height: 1.6;
+}
+
+.quiz-start {
+    display: block;
+    margin: 24px auto 0;
+    background: var(--purple);
+    color: #fff;
+    border-radius: 99px;
+    padding: 15px 30px;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.quiz-topline {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.progress-track {
+    height: 10px;
+    background: #eee9f6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f83e9d, #783be0);
+    transition: width .3s;
+}
+
+.question-category {
+    display: inline-block;
+    color: #6d45c6;
+    background: #f1eaff;
+    border-radius: 99px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 13px;
+}
+
+.question-title {
+    font-size: clamp(24px, 3.3vw, 34px);
+    line-height: 1.15;
+    color: #1d503c;
+    margin: 18px 0 22px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    width: 100%;
+    padding: 15px 17px;
+    border: 2px solid #eee9df;
+    border-radius: 17px;
+    background: #fff;
+    color: #314c40;
+    font-weight: 800;
+    transition: .18s;
+}
+
+.answer-option:hover:not(:disabled) {
+    border-color: #bda4f5;
+    background: #faf7ff;
+}
+
+.answer-option.selected {
+    border-color: var(--purple);
+    background: #f6f0ff;
+}
+
+.answer-letter {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: grid;
+    place-items: center;
+    background: #f5f1e8;
+    border-radius: 10px;
+    font-weight: 900;
+    color: #594d3c;
+}
+
+.answer-option.correct {
+    border-color: #20a66c;
+    background: #edfff5;
+}
+
+.answer-option.incorrect {
+    border-color: #e65c78;
+    background: #fff0f3;
+}
+
+.answer-option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    margin-top: 20px;
+    padding: 17px 19px;
+    border-radius: 17px;
+    line-height: 1.6;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.good {
+    background: #eafff2;
+    color: #155b3b;
+}
+
+.feedback.bad {
+    background: #fff1f3;
+    color: #8a2940;
+}
+
+.feedback strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.quiz-note {
+    font-size: 12px;
+    color: #7b857e;
+}
+
+.quiz-next,
+.quiz-restart {
+    border-radius: 30px;
+    padding: 13px 24px;
+    font-weight: 900;
+}
+
+.quiz-next {
+    background: var(--purple);
+    color: white;
+}
+
+.quiz-next:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.quiz-results {
+    display: none;
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.quiz-results.show {
+    display: block;
+}
+
+.result-emoji {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.quiz-results h3 {
+    font-size: 30px;
+    color: var(--dark);
+}
+
+.score-number {
+    font-size: 65px;
+    font-weight: 900;
+    color: var(--dark);
+    margin: 15px 0;
+}
+
+.score-caption {
+    color: #6d7a71;
+    margin-bottom: 15px;
+}
+
+.result-message {
+    color: #627168;
+    line-height: 1.6;
+}
+
+.quiz-restart {
+    background: var(--pink);
+    color: white;
+    margin-top: 20px;
+}
+
+.quiz-reassurance {
+    text-align: center;
+    margin: 22px auto 0;
+    color: #627168;
+    font-weight: 700;
+}
+
+/* ==============================
+   LESSON SECTION
+============================== */
+
+.lesson-section {
+    padding: 55px 6%;
+    background: var(--yellow);
+}
+
+.lesson-inner {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.lesson-inner h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.lesson-inner p {
+    line-height: 1.6;
+    color: #4c6256;
+}
+
+.lesson-sticker {
+    background: #fff;
+    border-radius: 28px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.planet-art {
+    font-size: 90px;
+    line-height: 1.2;
+}
+
+.lesson-sticker strong {
+    display: block;
+    font-family: 'Coiny', cursive;
+    font-size: 23px;
+    color: var(--purple);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    background: var(--purple);
+    color: #fff;
+    padding: 32px 6% 25px;
+}
+
+.footer-top {
+    align-items: center;
+}
+
+.footer-brand {
+    color: #fff;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff45;
+}
+
+.logo-frame {
+    width: 130px;
+    height: 120px;
+    flex: 0 0 130px;
+    background: #17131f;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    overflow: hidden;
+}
+
+.logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer-credit p {
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 800;
+    color: #f4eaff;
+}
+
+.footer-credit strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #e8dafa;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:760px) {
+
+    .hero {
+        min-height: 570px;
+        padding: 22px 6% 55px;
+    }
+
+    .hero-content {
+        margin-top: 90px;
+    }
+
+    .hero-copy {
+        font-size: 15px;
+        max-width: 480px;
+    }
+
+    .bubble-pink {
+        width: 175px;
+        height: 175px;
+        right: -55px;
+        top: 270px;
+        opacity: .45;
+    }
+
+    .bubble-pink i {
+        width: 65px;
+        height: 65px;
+        top: 50px;
+        left: 42px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    .lesson-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+
+    .quiz-shell {
+        padding: 21px;
+    }
+
+    .answer-option {
+        padding: 13px;
+    }
+
+    .footer-credit {
+        align-items: flex-start;
+    }
+
+    .logo-frame {
+        width: 110px;
+        height: 90px;
+        flex-basis: 110px;
+    }
+}
+
+@media(max-width:550px) {
+
+    .quiz-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quiz-topline {
+        font-size: 12px;
+    }
+
+    .score-number {
+        font-size: 52px;
+    }
+
+    .quiz-heading h2 {
+        font-size: 36px;
+    }
+}
+
+@media(max-width:460px) {
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .more-link {
+        display: none;
+    }
+
+    .small-button {
+        padding: 10px 20px;
+    }
+
+    .hero-content {
+        margin-top: 105px;
+    }
+
+    h1 {
+        font-size: 60px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .button {
+        padding: 12px 20px;
+    }
+
+    .footer-top {
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+
+    .footer-credit {
+        gap: 12px;
+    }
+
+    .logo-frame {
+        width: 95px;
+        height: 78px;
+        flex-basis: 95px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==============================
+     HEADER / HERO
+============================== -->
+
+<header class="hero" id="home">
+
+    <nav class="navbar">
+
+        <a class="brand" href="#home">EcoSphere</a>
+
+        <div class="nav-actions">
+
+            <a class="more-link" href="#features">
+                Click me for<br>more information
+            </a>
+
+            <a class="small-button" href="#join">
+                Sign up
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="hero-content">
+
+        <h1>
+            Think. Learn.<br>
+            Journey.
+        </h1>
+
+        <p class="hero-copy">
+            Sustainability education that's fun, interactive and open<br class="desktop-only">
+            to everyone. Made for teens, students and young people.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a class="button button-yellow" href="#join">
+                Start your journey<br>with us
+            </a>
+
+            <a class="button button-white" href="#features">
+                Explore quests
+            </a>
+
+        </div>
+
+    </div>
+
+    <span class="bubble bubble-purple"></span>
+    <span class="bubble bubble-pink"><i></i></span>
+    <span class="bubble bubble-lime"></span>
+
+</header>
+
+<main>
+<style>
+.streak-section {
+    padding: 55px 20px;
+    background: linear-gradient(135deg, #fff0f8, #f0eaff, #f0fff0);
+    border-radius: 28px;
+    text-align: center;
+}
+
+.streak-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 25px;
+    border-radius: 30px;
+    background: white;
+    border: 3px solid #ff91cf;
+    box-shadow: 0 12px 35px rgba(248, 62, 157, 0.15);
+}
+
+.streak-card h2 {
+    font-family: 'Coiny', cursive;
+    color: #f83e9d;
+    font-size: 28px;
+}
+
+.streak-number {
+    font-family: 'Coiny', cursive;
+    font-size: 65px;
+    color: #783be0;
+    margin: 15px 0;
+    animation: pop 1.2s ease-in-out infinite alternate;
+}
+
+.streak-number span:last-child {
+    font-size: 22px;
+    color: #00bd70;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+#streakMessage {
+    font-family: 'DM Sans', sans-serif;
+    color: #174f3c;
+    font-weight: bold;
+}
+
+.streak-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.streak-day {
+    border: 2px solid #eee0ff;
+    background: #f5edff;
+    border-radius: 14px;
+    padding: 12px 3px;
+    color: #783be0;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.streak-day:hover {
+    transform: translateY(-5px);
+    background: #ffe477;
+}
+
+.streak-day.completed {
+    background: #c6f23e;
+    color: #174f3c;
+    border-color: #00bd70;
+}
+
+.streak-button {
+    background: linear-gradient(90deg, #f83e9d, #783be0);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px #f83e9d55;
+    transition: 0.2s;
+}
+
+.streak-button:hover {
+    transform: scale(1.07);
+}
+
+.streak-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+</style>
+
+<section class="streak-section">
+    <div class="streak-card">
+
+        <h2>🔥 Your Daily Streak!</h2>
+
+        <div class="streak-number">
+            <span id="streakCount">0</span>
+            <span>Days</span>
+        </div>
+
+        <p id="streakMessage">
+            Every little step counts! 🌱
+        </p>
+
+        <div class="streak-calendar">
+            <button class="streak-day">Mon</button>
+            <button class="streak-day">Tue</button>
+            <button class="streak-day">Wed</button>
+            <button class="streak-day">Thu</button>
+            <button class="streak-day">Fri</button>
+            <button class="streak-day">Sat</button>
+            <button class="streak-day">Sun</button>
+        </div>
+
+        <button class="streak-button" id="checkInButton">
+            ✨ Check In Today
+        </button>
+
+ </div>    
+<!-- =========================
+     ECOSPHERE REWARDS SECTION
+========================= -->
+
+<section.reward-box 
+.pink-box {
+  background: #ffe3f1;
+  border: 2px solid #f83e9d;
+  border-radius: 20px;
+  padding: 25px;
+  color: #174f3c;
+  box-shadow: 0 5px 15px rgba(248, 62, 157, 0.12);
+}
+
+  <div class="rewards-heading">
+    <span class="rewards-tag">🌿 YOUR EFFORT, YOUR IMPACT</span>
+
+    <h2>
+      Your Journey,<br>
+      <span>Your Reward.</span>
+    </h2>
+
+    <p>
+      Complete your 40-day JOURNEY streak and choose
+      a reward that celebrates your commitment to a greener future.
+    </p>
+  </div>
+
+  <div class="rewards-unlock">
+    <span>🏆</span>
+    <div>
+      <h3>Unlock your JOURNEY reward!</h3>
+      <p>40 days of learning, exploring and making a difference.</p>
+    </div>
+    <strong>40 DAYS</strong>
+  </div>
+
+  <div class="rewards-grid">
+
+    <button class="reward-card towel-card"
+      onclick="selectReward('EcoSphere Towel')">
+      <span class="reward-number">01</span>
+      <div class="reward-icon">🧺</div>
+      <span class="reward-label">PHYSICAL REWARD</span>
+      <h3>EcoSphere Towel</h3>
+      <p>
+        Celebrate your achievement with an EcoSphere-branded
+        towel featuring our original logo.
+      </p>
+      <span class="reward-click"><a href="https://forms.gle/h1KkvQv9dvMcdLxs6"
+   target="_blank"
+   class="reward-button">
+   Explore Your Reward →
+</a>
+    </button>
+
+    <button class="reward-card cup-card"
+      onclick="selectReward('Reusable Eco Cup')">
+      <span class="reward-number">02</span>
+      <div class="reward-icon">🥤</div>
+      <span class="reward-label">PHYSICAL REWARD</span>
+      <h3>Reusable Eco Cup</h3>
+      <p>
+        Make sustainability part of your everyday routine
+        with a reusable cup featuring our logo.
+      </p>
+      <span class="reward-click"><a href="https://forms.gle/h1KkvQv9dvMcdLxs6"
+   target="_blank"
+   class="reward-button">
+   Explore Your Reward →
+</a>
+    </button>
+
+    <button class="reward-card green-card"
+      onclick="selectReward('Green Contribution')">
+      <span class="reward-number">03</span>
+      <div class="reward-icon">🌳</div>
+      <span class="reward-label">ENVIRONMENTAL IMPACT</span>
+      <h3>Green Contribution</h3>
+      <p>
+        Choose an environmental contribution funded
+        by EcoSphere's founder in your name.
+      </p>
+      <span class="reward-click">Explore reward ↗</span>
+    </button>
+
+  </div>
+
+  <p class="rewards-note">
+    Rewards are subject to availability and confirmed arrangements.
+    Green Contributions will be supported by genuine donation
+    confirmation or an official receipt when available.
+  </p>
+
+  <div class="rewards-footer">
+    <h3>Think. Learn. Journey.</h3>
+    <p>Small steps today. A greener tomorrow. 🌍</p>
+  </div>
+
+</section>
+
+<!-- REWARD POPUP -->
+
+<div class="reward-modal" id="rewardModal">
+  <div class="reward-modal-content">
+
+    <button class="reward-close"
+      onclick="closeReward()">×</button>
+
+    <div id="modalIcon" class="modal-icon">🌱</div>
+
+    <span class="modal-tag">YOUR JOURNEY REWARD</span>
+
+    <h2 id="modalTitle">Your Reward</h2>
+
+    <p id="modalDescription"></p>
+
+    <button class="reward-confirm" onclick="confirmReward()">
+      Choose this reward ✨
+    </button>
+
+    <p class="modal-note">
+      Available after completing your 40-day streak.
+      Final reward confirmation is required.
+    </p>
+
+const rewardDetails = {
+  "EcoSphere Towel": {
+    icon: "🧺",
+    description:
+      "Celebrate your 40-day achievement with an EcoSphere-branded towel featuring our original logo."
+  },
+
+  "Reusable Eco Cup": {
+    icon: "🥤",
+    description:
+      "Make sustainability part of your everyday routine with a reusable cup featuring the EcoSphere logo."
+  },
+
+  "Green Contribution": {
+    icon: "🌳",
+    description:
+      "EcoSphere's founder will personally fund an environmental contribution in your name. You will receive genuine donation confirmation or a copy of the official receipt when available."
+  }
+};
+
+let selectedReward = "";
+
+function selectReward(name) {
+  selectedReward = name;
+
+  const reward = rewardDetails[name];
+
+  document.getElementById("modalIcon").textContent = reward.icon;
+  document.getElementById("modalTitle").textContent = name;
+  document.getElementById("modalDescription").textContent =
+    reward.description;
+
+  document.getElementById("rewardModal").classList.add("show");
+}
+
+function closeReward() {
+  document.getElementById("rewardModal").classList.remove("show");
+}
+
+function confirmReward() {
+  if (!selectedReward) return;
+
+  document.getElementById("rewardMessage").textContent =
+    "✨ Your selected reward: " + selectedReward +
+    ". Final confirmation is required!";
+
+  closeReward();
+}
+
+  </div>
+</div>
+
+<div id="rewardMessage" class="reward-message"></div>
+
+    </div>
+</section>
+
+<script>
+const checkInButton = document.getElementById("checkInButton");
+const streakCount = document.getElementById("streakCount");
+const streakMessage = document.getElementById("streakMessage");
+
+let streak = Number(localStorage.getItem("ecoStreak")) || 0;
+let lastCheckIn = localStorage.getItem("ecoLastCheckIn");
+
+streakCount.textContent = streak;
+
+function getToday() {
+    const date = new Date();
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+}
+
+checkInButton.addEventListener("click", function() {
+
+    const today = getToday();
+
+    if (lastCheckIn === today) {
+        streakMessage.textContent = "You've already checked in today! 💗";
+        return;
+    }
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const yesterdayString =
+        yesterday.getFullYear() + "-" +
+        String(yesterday.getMonth() + 1).padStart(2, "0") + "-" +
+        String(yesterday.getDate()).padStart(2, "0");
+
+    if (lastCheckIn === yesterdayString) {
+        streak++;
+    } else {
+        streak = 1;
+    }
+
+    lastCheckIn = today;
+
+    localStorage.setItem("ecoStreak", streak);
+    localStorage.setItem("ecoLastCheckIn", today);
+
+    streakCount.textContent = streak;
+    streakMessage.textContent = "Amazing! You're on a " + streak + " day streak! 🎉";
+
+    checkInButton.textContent = "✓ Checked In Today";
+});
+
+if (lastCheckIn === getToday()) {
+    checkInButton.textContent = "✓ Checked In Today";
+}
+</script>
+
+
+<!-- ==============================
+     FEATURES
+============================== -->
+
+<section class="features section" id="features">
+
+    <h2>
+        GREEN LEARNING THAT ACTUALLY<br class="desktop-only">
+        FEELS FUN
+    </h2>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+
+            <span class="dot dot-pink"></span>
+
+            <h3>Fascinating quiz</h3>
+
+            <p>
+                How green are you? Take our free quizzes and learn to protect the planet!
+            </p>
+
+            <a href="#quiz" class="text-link">
+                Explore quiz →
+            </a>
+
+        </article>
+
+        <article class="feature-card" id="lessons">
+
+            <span class="dot dot-yellow"></span>
+
+            <h3>Bite-sized lessons</h3>
+
+            <p>
+                Think. Learn. Journey. Learn environmental protection with us - Made for youth and adults.
+            </p>
+
+            <a href="#learn" class="text-link">
+                Explore lessons →
+            </a>
+
+        </article>
+
+        <article class="feature-card">
+
+            <span class="dot dot-lime"></span>
+
+            <h3>Your eco journey</h3>
+
+            <p>
+                Track your progress, earn badges and share your small green wins with friends.
+            </p>
+
+            <a href="#join" class="text-link">
+                Start your journey →
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+<style>
+.journey-achievements {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f8, #f1eaff, #edffed);
+    border-radius: 30px;
+}
+
+.journey-achievements h2 {
+    font-family: 'Coiny', cursive;
+    color: #783be0;
+    font-size: clamp(26px, 5vw, 38px);
+}
+
+.achievement-subtitle {
+    color: #174f3c;
+    margin-bottom: 35px;
+}
+
+.achievement-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.journey-badge {
+    border: 3px solid transparent;
+    border-radius: 25px;
+    padding: 25px 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.journey-badge:hover {
+    transform: translateY(-9px) rotate(-1deg);
+    box-shadow: 0 12px 25px rgba(120, 59, 224, 0.16);
+}
+
+.think-card {
+    background: linear-gradient(145deg, #ffe0f0, #fff3a8);
+    border-color: #f83e9d;
+}
+
+.learn-card {
+    background: linear-gradient(145deg, #dcffd8, #c6f23e);
+    border-color: #00bd70;
+}
+
+.journey-card {
+    background: linear-gradient(145deg, #e9ddff, #ffe477);
+    border-color: #783be0;
+}
+
+.journey-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.journey-badge:hover .journey-icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.journey-badge h3 {
+    font-family: 'Coiny', cursive;
+    font-size: 22px;
+    color: #174f3c;
+    margin: 8px 0;
+}
+
+.journey-badge p {
+    font-size: 13px;
+    color: #174f3c;
+}
+
+.journey-badge span {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 12px 0;
+    color: #783be0;
+}
+
+.badge-status {
+    display: inline-block;
+    background: white;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #783be0;
+}
+
+.badge-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 79, 60, 0.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.badge-popup.show {
+    display: flex;
+}
+
+.badge-popup-content {
+    background: linear-gradient(145deg, #fff0f8, #f0eaff, #edffed);
+    border: 3px solid #f83e9d;
+    border-radius: 28px;
+    padding: 30px;
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+    animation: badgePop 0.3s ease;
+}
+
+@keyframes badgePop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.popup-icon {
+    font-size: 65px;
+}
+
+.badge-popup-content h3 {
+    font-family: 'Coiny', cursive;
+    color: #783be0;
+    font-size: 27px;
+}
+
+.badge-popup-content p {
+    color: #174f3c;
+    line-height: 1.6;
+}
+
+.popup-close {
+    background: #f83e9d;
+    border: none;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+@media(max-width: 600px) {
+    .achievement-container {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+}
+</style>
+
+<section class="journey-achievements">
+
+    <h2>Think. Learn. Journey. ✨</h2>
+
+    <p class="achievement-subtitle">
+        Three milestones. One meaningful journey. 🌱
+    </p>
+
+    <div class="achievement-container">
+
+        <div class="journey-badge think-card"
+             onclick="openBadge('think')">
+            <div class="journey-icon">💡</div>
+            <h3>THINK</h3>
+            <p>Stay curious. Explore more.</p>
+            <span>🔥 7-Day Streak</span>
+            <div class="badge-status" id="thinkStatus">
+                🔒 Locked
+            </div>
+        </div>
+
+        <div class="journey-badge learn-card"
+             onclick="openBadge('learn')">
+            <div class="journey-icon">📚</div>
+            <h3>LEARN</h3>
+            <p>Knowledge starts with curiosity.</p>
+            <span>🔥 20-Day Streak</span>
+            <div class="badge-status" id="learnStatus">
+                🔒 Locked
+            </div>
+        </div>
+
+        <div class="journey-badge journey-card"
+             onclick="openBadge('journey')">
+            <div class="journey-icon">🌍</div>
+            <h3>JOURNEY</h3>
+            <p>Make every step count.</p>
+            <span>🔥 40-Day Streak</span>
+            <div class="badge-status" id="journeyStatus">
+                🔒 Locked
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BADGE POPUP -->
+<div class="badge-popup" id="badgePopup">
+    <div class="badge-popup-content">
+
+        <div class="popup-icon" id="popupIcon">💡</div>
+        <h3 id="popupTitle">THINK</h3>
+        <p id="popupDescription"></p>
+        <p id="popupRequirement"></p>
+        <div id="popupStatus"></div>
+
+        <button class="popup-close"
+                onclick="closeBadge()">
+            Got it! ✨
+        </button>
+
+    </div>
+</div>
+
+<script>
+const badgeInfo = {
+    think: {
+        icon: "💡",
+        title: "THINK",
+        description: "Your journey begins with curiosity! Keep exploring sustainability and discovering new ideas.",
+        requirement: "Reach a 7-day login streak.",
+        days: 7
+    },
+
+    learn: {
+        icon: "📚",
+        title: "LEARN",
+        description: "You're building knowledge through consistency. Keep learning and growing!",
+        requirement: "Reach a 20-day login streak.",
+        days: 20
+    },
+
+    journey: {
+        icon: "🌍",
+        title: "JOURNEY",
+        description: "Your dedication is inspiring! You've made sustainability learning a meaningful habit.",
+        requirement: "Reach a 40-day login streak.",
+        days: 40
+    }
+};
+
+function openBadge(name) {
+
+    const badge = badgeInfo[name];
+
+    // Demo value only; Firebase will provide the real streak later.
+    const streak = Number(localStorage.getItem("ecoStreak")) || 0;
+
+    document.getElementById("popupIcon").textContent = badge.icon;
+    document.getElementById("popupTitle").textContent = badge.title;
+    document.getElementById("popupDescription").textContent = badge.description;
+    document.getElementById("popupRequirement").textContent = badge.requirement;
+
+    if (streak >= badge.days) {
+        document.getElementById("popupStatus").textContent =
+            "🏆 Achievement unlocked! Congratulations!";
+    } else {
+        document.getElementById("popupStatus").textContent =
+            "🔒 " + (badge.days - streak) + " more days to unlock!";
+    }
+
+    document.getElementById("badgePopup").classList.add("show");
+}
+
+function closeBadge() {
+    document.getElementById("badgePopup").classList.remove("show");
+}
+
+document.getElementById("badgePopup").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeBadge();
+    }
+});
+</script>
+
+
+<!-- ==============================
+     JOIN SECTION
+============================== -->
+
+<section class="join-section" id="join">
+
+    <div class="join-content">
+
+        <h2>
+            Ready to start your eco<br class="desktop-only">
+            journey?
+        </h2>
+
+        <p>
+            Making environmental education exciting, accessible and meaningful for<br class="desktop-only">
+            the next generation.
+        </p>
+
+        <a class="button button-purple" href="#quiz">
+            Join EcoSphere
+        </a>
+
+    </div>
+
+    <span class="join-shape join-shape-one"></span>
+    <span class="join-shape join-shape-two"></span>
+
+</section>
+
+<!-- ==============================
+     25-QUESTION QUIZ
+============================== -->
+
+<section class="quiz-section" id="quiz">
+
+    <div class="quiz-heading">
+
+        <span class="quiz-kicker">
+            EcoSphere Curiosity Challenge
+        </span>
+
+        <h2>WAIT, WHAT?!</h2>
+
+        <p>
+            The Planet Edition — 25 questions packed with surprising facts,
+            curious discoveries and things you probably never knew about Earth.
+        </p>
+
+    </div>
+
+    <div class="quiz-shell">
+
+        <!-- INTRODUCTION -->
+
+        <div id="quizIntro" class="quiz-intro">
+
+            <div class="big-emoji">🌍</div>
+
+            <h3>Ready to question everything?</h3>
+
+            <p>
+                From strange animal facts to everyday mysteries,
+                test your curiosity and discover something new!
+            </p>
+
+            <button class="quiz-start" id="startQuiz">
+                Let's find out! ✨
+            </button>
+
+        </div>
+
+        <!-- QUESTIONS -->
+
+        <div id="quizPlay" hidden>
+
+            <div class="quiz-topline">
+
+                <span id="questionCount">QUESTION 1 OF 25</span>
+
+                <span id="scoreLive">⭐ 0 points</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <span class="question-category" id="questionCategory"></span>
+
+            <h3 class="question-title" id="questionText"></h3>
+
+            <div class="answers" id="answerOptions"></div>
+
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+
+            <div class="quiz-controls">
+
+                <span class="quiz-note" id="quizHint">
+                    Choose the answer you think is correct.
+                </span>
+
+                <button class="quiz-next" id="nextQuestion" disabled>
+                    Check answer
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        <div class="quiz-results" id="quizResults">
+
+            <div class="result-emoji" id="resultEmoji">🌱</div>
+
+            <h3 id="resultTitle">Curiosity unlocked!</h3>
+
+            <div class="score-number" id="finalScore">0/25</div>
+
+            <p class="score-caption" id="scoreCaption"></p>
+
+            <p class="result-message" id="resultMessage"></p>
+
+            <button class="quiz-restart" id="restartQuiz">
+                Play again ↻
+            </button>
+
+        </div>
+
+    </div>
+
+    <p class="quiz-reassurance">
+        No worries! Start making small changes to protect our planet.
+    </p>
+
+</section>
+
+<!-- ==============================
+     LESSON SECTION
+============================== -->
+
+<section class="lesson-section" id="learn">
+
+    <div class="lesson-inner">
+
+        <div>
+
+            <span class="quiz-kicker">
+                Learn something new
+            </span>
+
+            <h2>Bite-sized lessons</h2>
+
+            <p>
+                Discover simple ways to protect the environment, reduce waste and build a sustainable future.
+            </p>
+
+            <a class="button button-purple" href="#features">
+                Learn more
+            </a>
+
+        </div>
+
+        <div class="lesson-sticker">
+
+            <div class="planet-art">🌱🌎</div>
+
+            <strong>Think. Learn. Journey.</strong>
+
+            <p>
+                Small steps can make a meaningful difference.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <a class="brand footer-brand" href="#home">
+            EcoSphere
+        </a>
+
+        <div class="footer-links">
+
+            <a href="#quiz">Quests</a>
+
+            <a href="#learn">Lessons</a>
+
+<a href="mailto:ecosphereofficial1223@gmail.com">
+    Contact
+</a>
+            </a>
+
+
+
+        </div>
+    </div>
+    <div class="footer-credit">
+
+        <div class="logo-frame">
+
+            <img
+                src="assets/my-logo.png.png"
+                alt="Original DreamsBig Labs logo"
+        
+            >
+
+        </div>
+
+        <p>
+            <strong>Think. Learn. Journey.</strong><br>
+            EcoSphere by DreamsBig Labs<br>
+            
+            Founded by Tong Ling Jie
+        </p>
+
+    </div>
+
+    <p class="footer-bottom">
+        © 2026 EcoSphere. All rights reserved.
+    </p>
+
+</footer>
+
+<!-- ==============================
+     JAVASCRIPT: QUIZ QUESTIONS
+============================== -->
+
+<script>
+
+// =====================================
+// PART 1: YOUR 25 QUIZ QUESTIONS
+// =====================================
+
+const questions = [
+
+{
+    category: "Planet mysteries",
+    q: "Why does the ocean often appear blue?",
+    options: [
+        "Because it reflects the blue sky entirely",
+        "Because water absorbs longer wavelengths of light more strongly",
+        "Because underwater plants release blue pigments",
+        "Because the ocean contains blue minerals"
+    ],
+    answer: 1,
+    why: "Water absorbs reds, oranges and yellows more readily than blue light. Blue light travels farther through the water and is scattered back to our eyes. The sky's reflection can also affect the colour."
+},
+
+{
+    category: "Wildlife wonders",
+    q: "Which animal helps maintain healthy seagrass ecosystems by grazing on seagrass?",
+    options: [
+        "Green sea turtles",
+        "Great white sharks",
+        "Bottlenose dolphins",
+        "Penguins"
+    ],
+    answer: 0,
+    why: "Green sea turtles graze on seagrass. Their feeding can help keep seagrass beds healthy and productive, providing food and shelter for many marine species."
+},
+
+{
+    category: "Rainforest facts",
+    q: "Which country contains the largest share of the Amazon rainforest?",
+    options: [
+        "Colombia",
+        "Peru",
+        "Brazil",
+        "Venezuela"
+    ],
+    answer: 2,
+    why: "Brazil contains the largest portion of the Amazon rainforest, although the rainforest stretches across several countries in South America."
+},
+
+{
+    category: "Pollination",
+    q: "What could happen if bees and other important pollinators declined dramatically?",
+    options: [
+        "All plants would immediately die",
+        "Many flowering plants and food crops would lose important pollinators",
+        "Earth's temperature would instantly rise",
+        "All insects would disappear"
+    ],
+    answer: 1,
+    why: "Many crops and wild plants depend on animal pollinators. A major decline would threaten food production and the reproduction of many flowering plants."
+},
+
+{
+    category: "Plastic pollution",
+    q: "Which natural process can carry tiny plastic particles through the atmosphere?",
+    options: [
+        "Wind",
+        "Earthquakes",
+        "Lunar eclipses",
+        "Magnetic storms"
+    ],
+    answer: 0,
+    why: "Wind can lift and transport small plastic fibres and fragments, allowing microplastics to travel through the air and settle far from where they were released."
+},
+
+{
+    category: "Everyday materials",
+    q: "Which everyday item can remain in the environment for a very long time?",
+    options: [
+        "A banana peel",
+        "A paper towel",
+        "A conventional plastic bottle",
+        "Fresh leaves"
+    ],
+    answer: 2,
+    why: "Many conventional plastic bottles persist for a very long time and break into smaller pieces rather than simply disappearing. The exact time depends on environmental conditions."
+},
+
+{
+    category: "Microplastics",
+    q: "Why can washing synthetic clothes contribute to microplastic pollution?",
+    options: [
+        "Their colours dissolve into the water",
+        "Tiny plastic fibres can be released during washing",
+        "They absorb plastic from other clothes",
+        "Their fabric turns into plastic when wet"
+    ],
+    answer: 1,
+    why: "Fabrics such as polyester and nylon are made from plastic. Friction during washing can release tiny fibres, some of which may pass into wastewater."
+},
+
+{
+    category: "Hidden energy use",
+    q: "Which situation can still use electricity even when a device seems to be switched off?",
+    options: [
+        "A lamp that is unplugged",
+        "A device left in standby mode",
+        "A manual wooden chair",
+        "An empty glass bottle"
+    ],
+    answer: 1,
+    why: "Some electronics use standby power to respond to remote controls, keep clocks running or maintain network connections."
+},
+
+{
+    category: "Waterways",
+    q: "Why should used cooking oil not be poured down the drain?",
+    options: [
+        "It can contribute to clogged pipes and water pollution",
+        "It immediately evaporates",
+        "It increases oxygen in rivers",
+        "It turns wastewater into drinking water"
+    ],
+    answer: 0,
+    why: "Oil can cool, stick to pipe walls and combine with other waste to cause blockages. If it reaches waterways, it can also harm the environment."
+},
+
+{
+    category: "Water wisdom",
+    q: "Which everyday habit can waste a surprising amount of water?",
+    options: [
+        "Turning off the tap while brushing your teeth",
+        "Taking unnecessarily long showers",
+        "Collecting rainwater for plants",
+        "Fixing leaking taps"
+    ],
+    answer: 1,
+    why: "Long showers can use a lot of water, especially with a high-flow showerhead. Shortening shower time is one simple way to reduce household water use."
+},
+
+{
+    category: "Amazing animals",
+    q: "Which animal is famous for being able to regenerate a lost arm?",
+    options: [
+        "Starfish (sea stars)",
+        "Tuna",
+        "Sea lions",
+        "Seahorses"
+    ],
+    answer: 0,
+    why: "Many sea stars can regenerate lost arms over time. In some species, part of an arm with enough of the central disc may even grow into a new sea star."
+},
+
+{
+    category: "Coastal guardians",
+    q: "Why are mangrove forests sometimes called natural coastal protectors?",
+    options: [
+        "They increase ocean temperatures",
+        "Their roots help reduce wave energy and coastal erosion",
+        "They stop all rainfall",
+        "They prevent every tsunami"
+    ],
+    answer: 1,
+    why: "Mangrove roots and trunks can slow water movement, trap sediment and reduce erosion. They can lessen some coastal impacts, but cannot prevent every storm surge or tsunami."
+},
+
+{
+    category: "Ocean life",
+    q: "Which tiny ocean organisms produce a large share of Earth's oxygen?",
+    options: [
+        "Blue whales",
+        "Phytoplankton",
+        "Sea otters",
+        "Jellyfish"
+    ],
+    answer: 1,
+    why: "Phytoplankton are microscopic, photosynthetic organisms that drift in water. Together with other ocean photosynthesizers, they produce a substantial share of Earth's oxygen."
+},
+
+{
+    category: "Plant behaviour",
+    q: "Why do some plants, such as the sensitive plant, fold their leaves when touched?",
+    options: [
+        "To capture more sunlight",
+        "As a response to physical stimulation",
+        "To produce flowers faster",
+        "To absorb oxygen from insects"
+    ],
+    answer: 1,
+    why: "The sensitive plant (Mimosa pudica) responds to touch through changes in water pressure in its cells. This is an example of a plant responding to stimuli."
+},
+
+{
+    category: "Carbon stores",
+    q: "Why are peatlands important in the fight against climate change?",
+    options: [
+        "They store large amounts of carbon",
+        "They naturally produce fossil fuels for use",
+        "They prevent all forest fires",
+        "They remove every trace of carbon dioxide from the air"
+    ],
+    answer: 0,
+    why: "Waterlogged conditions slow the decomposition of dead plant material. Over thousands of years, this allows peatlands to store huge amounts of carbon in their soils."
+},
+
+{
+    category: "Waste myths",
+    q: "Is recycling always better than reducing consumption in the first place?",
+    options: [
+        "Yes, recycling always has zero environmental impact",
+        "No, preventing unnecessary consumption can avoid resource use and waste in the first place",
+        "Yes, every material can be recycled infinitely",
+        "No, recycling never helps the environment"
+    ],
+    answer: 1,
+    why: "Recycling is useful, but making and transporting products still uses resources and energy. Avoiding unnecessary purchases and reusing items can prevent waste before it exists."
+},
+
+{
+    category: "Biodiversity",
+    q: "Why can planting trees in the wrong location sometimes harm local ecosystems?",
+    options: [
+        "Trees always consume too much oxygen",
+        "Unsuitable or non-native trees can disrupt local habitats and biodiversity",
+        "Trees prevent all native plants from growing",
+        "Every tree species is invasive"
+    ],
+    answer: 1,
+    why: "A tree species that is not suited to a location may compete with native plants, alter habitats or become invasive."
+},
+
+{
+    category: "Coral reefs",
+    q: "What is a major reason coral bleaching occurs?",
+    options: [
+        "Corals receive too much moonlight",
+        "Corals become stressed, often due to unusually warm seawater",
+        "Fish consume all the coral's food",
+        "Ocean waves become completely still"
+    ],
+    answer: 1,
+    why: "When corals are stressed by heat, pollution or other conditions, they may expel the tiny algae living in their tissues. The coral becomes pale or white."
+},
+
+{
+    category: "Plastic alternatives",
+    q: "What is one important thing to know about biodegradable plastic?",
+    options: [
+        "It always decomposes immediately in the ocean",
+        "Some types need specific conditions to break down properly",
+        "It is always made from petroleum",
+        "It cannot break down under any circumstances"
+    ],
+    answer: 1,
+    why: "Biodegradable does not mean it will quickly disappear anywhere. Some materials need particular industrial composting conditions, so disposal instructions matter."
+},
+
+{
+    category: "Food waste",
+    q: "Why can throwing food away contribute to climate change?",
+    options: [
+        "Food waste in landfills can generate methane as it decomposes",
+        "Food waste directly destroys the ozone layer",
+        "All discarded food releases carbon monoxide",
+        "Food waste increases sunlight absorption"
+    ],
+    answer: 0,
+    why: "When food decomposes without much oxygen in a landfill, it can produce methane, a powerful greenhouse gas."
+},
+
+{
+    category: "Future materials",
+    q: "What is one possible use of seaweed in sustainable industries?",
+    options: [
+        "Developing certain biodegradable packaging materials",
+        "Replacing all freshwater supplies",
+        "Preventing every form of ocean pollution",
+        "Eliminating the need for agriculture"
+    ],
+    answer: 0,
+    why: "Researchers and companies are exploring seaweed-based materials for packaging and other products. Their environmental benefits depend on how they are produced and disposed of."
+},
+
+{
+    category: "Climate solutions",
+    q: "What is carbon capture and storage designed to do?",
+    options: [
+        "Convert oxygen into carbon dioxide",
+        "Capture carbon dioxide and store it to prevent its release into the atmosphere",
+        "Remove all carbon from soil",
+        "Increase the amount of fossil fuels underground"
+    ],
+    answer: 1,
+    why: "Carbon capture and storage aims to collect carbon dioxide from industrial sources or the air, then store it in suitable geological formations."
+},
+
+{
+    category: "Electric transport",
+    q: "Why are electric vehicles not automatically completely emission-free?",
+    options: [
+        "They release exhaust fumes while parked",
+        "Electricity generation and vehicle manufacturing can produce emissions",
+        "They use petrol as their main energy source",
+        "Their tyres do not contain rubber"
+    ],
+    answer: 1,
+    why: "Electric cars have no tailpipe emissions, but making batteries and generating electricity can create emissions."
+},
+
+{
+    category: "Farming ideas",
+    q: "What is the main idea behind vertical farming?",
+    options: [
+        "Growing crops in vertically stacked layers",
+        "Growing crops only on mountain slopes",
+        "Replacing all forests with farms",
+        "Growing plants without sunlight in every case"
+    ],
+    answer: 0,
+    why: "Vertical farms grow crops in stacked layers, often indoors with carefully controlled lighting, water and nutrients."
+},
+
+{
+    category: "Blue carbon",
+    q: "Why are scientists interested in restoring seagrass meadows?",
+    options: [
+        "They support marine biodiversity and can store carbon",
+        "They increase plastic production",
+        "They prevent all ocean currents",
+        "They make seawater completely fresh"
+    ],
+    answer: 0,
+    why: "Seagrass meadows provide habitat and nursery areas for marine life. They can also capture and store carbon in their plants and the sediment beneath them."
+}
+
+];
+
+
+// =====================================
+// PART 2: QUIZ VARIABLES
+// =====================================
+
+let current = 0;
+let score = 0;
+let selected = null;
+let answered = false;
+
+const $ = (id) => document.getElementById(id);
+
+
+// =====================================
+// PART 3: START THE QUIZ
+// =====================================
+
+function startQuiz() {
+
+    current = 0;
+    score = 0;
+    selected = null;
+    answered = false;
+
+    $("quizIntro").hidden = true;
+    $("quizResults").classList.remove("show");
+    $("quizPlay").hidden = false;
+
+    renderQuestion();
+
+}
+
+
+// =====================================
+// PART 4: DISPLAY A QUESTION
+// =====================================
+
+function renderQuestion() {
+
+    const item = questions[current];
+
+    selected = null;
+    answered = false;
+
+    $("questionCount").textContent =
+        `QUESTION ${current + 1} OF ${questions.length}`;
+
+    $("scoreLive").textContent =
+        `⭐ ${score} ${score === 1 ? "point" : "points"}`;
+
+    $("progressFill").style.width =
+        `${(current / questions.length) * 100}%`;
+
+    $("questionCategory").textContent = item.category;
+    $("questionText").textContent = item.q;
+
+    $("feedback").className = "feedback";
+    $("feedback").textContent = "";
+
+    $("quizHint").textContent =
+        "Choose the answer you think is correct.";
+
+    $("nextQuestion").disabled = true;
+    $("nextQuestion").textContent = "Check answer";
+
+    $("answerOptions").innerHTML = "";
+
+    item.options.forEach((option, index) => {
+
+        const btn = document.createElement("button");
+
+        btn.type = "button";
+        btn.className = "answer-option";
+
+        const letter = document.createElement("span");
+        letter.className = "answer-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const answerText = document.createElement("span");
+        answerText.textContent = option;
+
+        btn.append(letter, answerText);
+
+        btn.addEventListener("click", () => {
+            selectAnswer(index);
+        });
+
+        $("answerOptions").appendChild(btn);
+
+    });
+
+}
+
+
+// =====================================
+// PART 5: SELECT AN ANSWER
+// =====================================
+
+function selectAnswer(index) {
+
+    if (answered) return;
+
+    selected = index;
+
+    [...$("answerOptions").children].forEach((btn, i) => {
+
+        btn.classList.toggle("selected", i === index);
+
+    });
+
+    $("nextQuestion").disabled = false;
+    $("nextQuestion").textContent = "Check answer";
+
+}
+
+
+// =====================================
+// PART 6: CHECK THE ANSWER
+// =====================================
+
+function checkAnswer() {
+
+    if (selected === null || answered) return;
+
+    const item = questions[current];
+
+    answered = true;
+
+    const buttons = [...$("answerOptions").children];
+
+    buttons.forEach((btn, i) => {
+
+        btn.disabled = true;
+
+        if (i === item.answer) {
+
+            btn.classList.add("correct");
+
+        } else if (i === selected) {
+
+            btn.classList.add("incorrect");
+
+        }
+
+    });
+
+    const correct = selected === item.answer;
+
+    if (correct) {
+        score++;
+    }
+
+    const feedback = $("feedback");
+
+    feedback.className =
+        `feedback show ${correct ? "good" : "bad"}`;
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = correct
+        ? "✨ Correct! Nice one."
+        : "Not quite — curiosity is how we learn!";
+
+    const explanation = document.createElement("p");
+
+    explanation.textContent =
+        (correct
+            ? "You got it. "
+            : "The correct answer is " +
+              String.fromCharCode(65 + item.answer) + ". ") +
+        item.why;
+
+    feedback.replaceChildren(heading, explanation);
+
+    $("scoreLive").textContent =
+        `⭐ ${score} ${score === 1 ? "point" : "points"}`;
+
+    $("quizHint").textContent = correct
+        ? "One more fact unlocked!"
+        : "Now you know something new!";
+
+    $("nextQuestion").textContent =
+        current === questions.length - 1
+            ? "See my results"
+            : "Next question →";
+
+    $("progressFill").style.width =
+        `${((current + 1) / questions.length) * 100}%`;
+
+}
+
+
+// =====================================
+// PART 7: MOVE TO NEXT QUESTION
+// =====================================
+
+function nextQuestion() {
+
+    if (!answered) {
+
+        checkAnswer();
+        return;
+
+    }
+
+    if (current < questions.length - 1) {
+
+        current++;
+        renderQuestion();
+
+    } else {
+
+        showResults();
+
+    }
+
+}
+
+
+// =====================================
+// PART 8: SHOW FINAL RESULTS
+// =====================================
+
+function showResults() {
+
+    $("quizPlay").hidden = true;
+    $("quizResults").classList.add("show");
+
+    const percentage = score / questions.length;
+
+    $("finalScore").textContent =
+        `${score}/${questions.length}`;
+
+    let emoji;
+    let title;
+    let message;
+
+    if (percentage >= 0.88) {
+
+        emoji = "🏆";
+        title = "Planet expert in the making!";
+
+        message =
+            "Wow — you have an impressive knowledge of our planet. Keep questioning, exploring and sharing what you learn.";
+
+    } else if (percentage >= 0.68) {
+
+        emoji = "🌿";
+        title = "Curiosity champion!";
+
+        message =
+            "You know quite a lot about the natural world. A few surprises caught you out, but now you have 25 more facts to remember.";
+
+    } else if (percentage >= 0.4) {
+
+        emoji = "🌱";
+        title = "Your eco journey is growing!";
+
+        message =
+            "There were some tricky questions in this challenge. The best part is that every explanation gives you something new to discover.";
+
+    } else {
+
+        emoji = "🔎";
+        title = "A whole world to discover!";
+
+        message =
+            "You have just opened the door to 25 interesting planet facts. Try again and see how much more you recognise next time.";
+
+    }
+
+    $("resultEmoji").textContent = emoji;
+    $("resultTitle").textContent = title;
+
+    $("scoreCaption").textContent =
+        `You answered ${score} out of ${questions.length} questions correctly (${Math.round(percentage * 100)}%).`;
+
+    $("resultMessage").textContent = message;
+
+    $("progressFill").style.width = "100%";
+
+}
+
+
+// =====================================
+// PART 9: BUTTON EVENTS
+// =====================================
+
+$("startQuiz").addEventListener("click", startQuiz);
+
+$("nextQuestion").addEventListener("click", nextQuestion);
+
+$("restartQuiz").addEventListener("click", startQuiz);
+
+</script>
+
+</body>
+</html>
